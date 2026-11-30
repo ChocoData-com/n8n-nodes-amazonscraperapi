@@ -3,9 +3,9 @@
 [![npm](https://img.shields.io/npm/v/n8n-nodes-amazonscraperapi)](https://www.npmjs.com/package/n8n-nodes-amazonscraperapi)
 [![license](https://img.shields.io/npm/l/n8n-nodes-amazonscraperapi)](./LICENSE)
 
-An [n8n](https://n8n.io) community node for [Amazon Scraper API](https://www.amazonscraperapi.com/). Fetch structured Amazon product data, run keyword searches, and queue async bulk lookups — all inside your n8n workflows.
+An [n8n](https://n8n.io) community node for [Amazon Scraper API](https://www.amazonscraperapi.com/). Fetch structured Amazon product data, run keyword searches, and queue async bulk lookups - all inside your n8n workflows.
 
-Amazon Scraper API is a managed Amazon-scraping endpoint with rotating residential proxies, automatic CAPTCHA handling, and structured JSON output for 20+ marketplaces. Flat $0.50 per 1,000 successful requests, billed only on 2xx responses. [1,000 free requests on signup](https://app.amazonscraperapi.com).
+Amazon Scraper API is a managed Amazon-scraping endpoint with rotating residential proxies, automatic CAPTCHA handling, and structured JSON output for 20+ marketplaces. 1,000 free requests, then $0.90 per 1,000 successful requests pay-as-you-go, or monthly plans down to $0.50 per 1,000 at volume. Billed only on 2xx responses. [1,000 free requests on signup](https://app.amazonscraperapi.com).
 
 [n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/reference/license/) workflow automation platform.
 
@@ -40,7 +40,7 @@ Fetch a single Amazon product by ASIN or URL. Wraps `GET /api/v1/amazon/product`
 | Field | Required | Description |
 |---|---|---|
 | ASIN or URL | yes | `B09HN3Q81F` or `https://www.amazon.com/dp/B09HN3Q81F` |
-| Marketplace | no | Dropdown — defaults to amazon.com (US) |
+| Marketplace | no | Dropdown - defaults to amazon.com (US) |
 | Simplify | no | Return only `{title, price, rating, availability, buybox_seller}` instead of the full structured response |
 | Language | no | Locale, e.g. `en_US`, `de_DE` |
 | Residential IP Country | no | ISO-2 code, e.g. `DE`, `JP` |
@@ -53,7 +53,7 @@ Run a keyword search and return the SERP. Wraps `GET /api/v1/amazon/search`.
 | Field | Required | Description |
 |---|---|---|
 | Query | yes | Keywords, same as the Amazon search bar |
-| Marketplace | no | Dropdown — defaults to amazon.com (US) |
+| Marketplace | no | Dropdown - defaults to amazon.com (US) |
 | Simplify | no | Return only `{position, asin, title, price, rating, sponsored}` per result |
 | Sort By | no | best_match · price_asc · price_desc · avg_customer_review · newest |
 | Start Page | no | 1-indexed, max 10 |
@@ -71,7 +71,7 @@ Queue up to 1,000 ASINs as a single asynchronous job. Wraps `POST /api/v1/amazon
 |---|---|---|
 | ASINs | yes | One ASIN per line, or comma-separated. Max 1,000 per batch. |
 | Marketplace | no | Applied to every ASIN in the batch |
-| Webhook URL | no | If supplied, the completed batch is POSTed to this URL when done. The response includes a one-time HMAC signing secret — save it to verify callbacks. |
+| Webhook URL | no | If supplied, the completed batch is POSTed to this URL when done. The response includes a one-time HMAC signing secret - save it to verify callbacks. |
 
 Returns:
 
@@ -97,7 +97,7 @@ Poll every 30–60 seconds until `status === 'complete'`.
 
 ## Credentials
 
-Get your API key at [app.amazonscraperapi.com](https://app.amazonscraperapi.com) — 1,000 free requests, no credit card required.
+Get your API key at [app.amazonscraperapi.com](https://app.amazonscraperapi.com) - 1,000 free requests, no credit card required.
 
 In n8n:
 
@@ -158,7 +158,7 @@ See [WORKFLOW_TEMPLATES.md](./WORKFLOW_TEMPLATES.md) for importable JSON.
 
 | Version | Notes |
 |---|---|
-| 0.1.0 | Initial release — Product Get, Search, Bulk Lookup (Create + Get Status) operations. Declarative-style node with provenance-signed npm release. |
+| 0.1.0 | Initial release - Product Get, Search, Bulk Lookup (Create + Get Status) operations. Declarative-style node with provenance-signed npm release. |
 
 ## License
 

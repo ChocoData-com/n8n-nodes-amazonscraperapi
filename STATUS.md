@@ -2,7 +2,7 @@
 
 **Date**: 2026-05-15
 **Built by**: Claude Opus 4.7 (Claude Code agent run)
-**Working dir**: `C:\Users\Mantas\Desktop\n8n-nodes-amazonscraperapi\`
+**Working dir**: `C:\Users\Mantas\Desktop\factory\amazonscraperapi\n8n-nodes\`
 
 ## Headline result
 
@@ -30,7 +30,7 @@ Auth: single credential class `AmazonScraperApiApi` sending the user's key as `X
 ## Files created (canonical paths)
 
 ```
-C:\Users\Mantas\Desktop\n8n-nodes-amazonscraperapi\
+C:\Users\Mantas\Desktop\factory\amazonscraperapi\n8n-nodes\
 ├── .github\workflows\publish.yml          GH Actions w/ npm provenance (OIDC Trusted Publishers)
 ├── .gitattributes                          LF eol enforcement; SVG marked binary
 ├── .gitignore                              dist, node_modules, .npmrc, tsbuildinfo
@@ -61,7 +61,7 @@ C:\Users\Mantas\Desktop\n8n-nodes-amazonscraperapi\
 
 ## API source-of-truth confirmation
 
-The task brief described the API as accepting `X-API-Key` + `asin` + `marketplace` (US/UK/DE/…). The actual production API (read at `C:\Users\Mantas\Desktop\amazonscraperapi_api\src\app\api\v1\amazon\*\route.ts`) accepts `X-API-Key` / `Authorization: Bearer` / `?api_key=` AND uses `query` (ASIN-or-URL) + `domain` (`com`, `co.uk`, `de`, `com.br`, …) — so the node was built against the real wire contract, not the brief. The marketplace dropdown maps friendly labels ("United States (amazon.com)") to the API's `domain` values.
+The task brief described the API as accepting `X-API-Key` + `asin` + `marketplace` (US/UK/DE/…). The actual production API (read at `C:\Users\Mantas\Desktop\factory\amazonscraperapi\api\src\app\api\v1\amazon\*\route.ts`) accepts `X-API-Key` / `Authorization: Bearer` / `?api_key=` AND uses `query` (ASIN-or-URL) + `domain` (`com`, `co.uk`, `de`, `com.br`, …) — so the node was built against the real wire contract, not the brief. The marketplace dropdown maps friendly labels ("United States (amazon.com)") to the API's `domain` values.
 
 Batch is async (returns a job id; processed by a Vercel cron within ~60 s) — the brief's "batch results array" return shape doesn't exist, so the node splits batch into **Create** (POST) and **Get Status** (GET poll) and surfaces `webhook_url` for the async callback path.
 
@@ -112,7 +112,7 @@ I'll report the bug upstream as a separate task if you want.
 
 3. **Bump to 0.1.0 and tag** for the provenance release:
    ```bash
-   cd C:\Users\Mantas\Desktop\n8n-nodes-amazonscraperapi
+   cd C:\Users\Mantas\Desktop\factory\amazonscraperapi\n8n-nodes
    # Bump version in package.json from 0.1.0-beta.1 to 0.1.0
    git commit -am "v0.1.0 release"
    git tag 0.1.0

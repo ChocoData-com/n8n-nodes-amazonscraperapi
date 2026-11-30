@@ -1,13 +1,13 @@
 # Workflow Templates for n8n-nodes-amazonscraperapi
 
-Three importable n8n workflow templates. Each is a self-contained JSON object — open the n8n editor, choose **Import from File** (or paste into a new workflow's JSON view), then connect your `Amazon Scraper API` credential.
+Three importable n8n workflow templates. Each is a self-contained JSON object - open the n8n editor, choose **Import from File** (or paste into a new workflow's JSON view), then connect your `Amazon Scraper API` credential.
 
 All three assume:
 
 - You have the `n8n-nodes-amazonscraperapi` community node installed (Settings → Community Nodes → Install → `n8n-nodes-amazonscraperapi`).
 - You have a credential of type **Amazon Scraper API** saved with your API key from [app.amazonscraperapi.com](https://app.amazonscraperapi.com).
 
-The downstream destinations (Slack, Notion, Telegram, Google Sheets) use **placeholder credentials** — replace them with your own before running.
+The downstream destinations (Slack, Notion, Telegram, Google Sheets) use **placeholder credentials** - replace them with your own before running.
 
 ---
 
@@ -17,7 +17,7 @@ Daily price scrape for a list of ASINs you store in a Google Sheet. Appends a ro
 
 ```json
 {
-  "name": "Amazon price tracker — Sheets + Slack",
+  "name": "Amazon price tracker - Sheets + Slack",
   "nodes": [
     {
       "id": "schedule",
@@ -137,7 +137,7 @@ Daily price scrape for a list of ASINs you store in a Google Sheet. Appends a ro
 }
 ```
 
-**Sheet schema expected by this template** — columns `asin`, `marketplace`, `target_price` on the first tab named `ASINs`; columns `asin, title, current_price, currency, availability, scraped_at` on a second tab named `history`.
+**Sheet schema expected by this template** - columns `asin`, `marketplace`, `target_price` on the first tab named `ASINs`; columns `asin, title, current_price, currency, availability, scraped_at` on a second tab named `history`.
 
 ---
 
@@ -147,7 +147,7 @@ Daily keyword-search snapshot for one or more search terms. The top 5 results ar
 
 ```json
 {
-  "name": "Amazon competitor monitor — Notion",
+  "name": "Amazon competitor monitor - Notion",
   "nodes": [
     {
       "id": "schedule",
@@ -266,7 +266,7 @@ Every 15 minutes, check whether a tracked ASIN is back in stock. Sends a Telegra
 
 ```json
 {
-  "name": "Amazon stock alert — Telegram",
+  "name": "Amazon stock alert - Telegram",
   "nodes": [
     {
       "id": "schedule",
@@ -363,7 +363,7 @@ Every 15 minutes, check whether a tracked ASIN is back in stock. Sends a Telegra
 }
 ```
 
-The `removeItemsSeenInPreviousExecutions` step is the trick — it dedupes by the `availability` string across runs, so you only get pinged the **first** time the value changes from "Out of Stock" to "In Stock". Reset its state via the node's "Clear State" button if you want a fresh alert.
+The `removeItemsSeenInPreviousExecutions` step is the trick - it dedupes by the `availability` string across runs, so you only get pinged the **first** time the value changes from "Out of Stock" to "In Stock". Reset its state via the node's "Clear State" button if you want a fresh alert.
 
 ---
 

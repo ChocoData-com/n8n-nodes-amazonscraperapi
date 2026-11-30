@@ -2,7 +2,7 @@ import type { INodeProperties } from 'n8n-workflow';
 import { DEFAULT_MARKETPLACE, marketplaceOptions } from './SharedOptions';
 
 /**
- * "Get Product" operation — wraps GET /api/v1/amazon/product.
+ * "Get Product" operation - wraps GET /api/v1/amazon/product.
  *
  * Required: query (ASIN or Amazon product URL).
  * Optional: marketplace, language, country (residential IP), simplify, includeRawHtml.
@@ -10,7 +10,7 @@ import { DEFAULT_MARKETPLACE, marketplaceOptions } from './SharedOptions';
  * "Simplify" is a UX convenience: when enabled, we post-process the response
  * down to {title, price, rating, availability, buybox_seller} so users don't
  * have to wire up a Set node afterwards. Implementation: the `routing.output`
- * postReceive hook reshapes the body — see below.
+ * postReceive hook reshapes the body - see below.
  */
 
 const showOnlyForProductGet = {
@@ -42,7 +42,7 @@ export const productOperations: INodeProperties[] = [
 							{
 								type: 'set',
 								properties: {
-									value: '={{ $parameter.simplify ? { title: $responseItem.title, price: $responseItem.price, rating: $responseItem.rating, availability: $responseItem.availability, buybox_seller: ($responseItem.buybox && $responseItem.buybox.seller) || null } : $responseItem }}',
+									value: '={{ $parameter.simplify ? { asin: $responseItem.asin, title: $responseItem.title, price: $responseItem.price, currency: $responseItem.currency, rating: $responseItem.rating, reviews_count: $responseItem.reviews_count, stock: $responseItem.stock, buybox_seller: (Array.isArray($responseItem.buybox) && $responseItem.buybox[0] && $responseItem.buybox[0].seller_name) || null } : $responseItem }}',
 								},
 							},
 						],
@@ -56,14 +56,14 @@ export const productOperations: INodeProperties[] = [
 
 export const productFields: INodeProperties[] = [
 	{
-		displayName: 'ASIN or URL',
+		displayName: 'ASIN',
 		name: 'query',
 		type: 'string',
 		default: '',
 		required: true,
 		placeholder: 'B09HN3Q81F',
 		description:
-			'The Amazon ASIN (10 characters) or full Amazon product URL. Examples: <code>B09HN3Q81F</code>, <code>https://www.amazon.com/dp/B09HN3Q81F</code>.',
+			'The 10-character Amazon ASIN, for example <code>B09HN3Q81F</code>. It is the code after /dp/ in a product URL.',
 		displayOptions: { show: showOnlyForProductGet },
 		routing: {
 			send: {
@@ -93,7 +93,7 @@ export const productFields: INodeProperties[] = [
 		type: 'boolean',
 		default: false,
 		description:
-			'Whether to return only the most common fields (title, price, rating, availability, buybox seller). Leave off to receive the full structured response.',
+			'Whether to return only the most common fields (ASIN, title, price, currency, rating, review count, stock, Buy Box seller). Leave off to receive the full structured response.',
 		displayOptions: { show: showOnlyForProductGet },
 	},
 	{

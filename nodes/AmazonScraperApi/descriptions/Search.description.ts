@@ -2,7 +2,7 @@ import type { INodeProperties } from 'n8n-workflow';
 import { DEFAULT_MARKETPLACE, marketplaceOptions } from './SharedOptions';
 
 /**
- * "Search Amazon" operation — wraps GET /api/v1/amazon/search.
+ * "Search Amazon" operation - wraps GET /api/v1/amazon/search.
  *
  * Required: query.
  * Optional: marketplace, sort_by, start_page, pages (1..10), simplify.
@@ -42,13 +42,13 @@ export const searchOperations: INodeProperties[] = [
 							{
 								type: 'rootProperty',
 								properties: {
-									property: 'results',
+									property: 'products',
 								},
 							},
 							{
 								type: 'set',
 								properties: {
-									value: '={{ $parameter.simplify ? { position: $responseItem.position, asin: $responseItem.asin, title: $responseItem.title, price: $responseItem.price, rating: $responseItem.rating, sponsored: $responseItem.sponsored } : $responseItem }}',
+									value: '={{ $parameter.simplify ? { position: $responseItem.organic_position ?? $responseItem.sponsored_position ?? null, asin: $responseItem.asin, title: $responseItem.title, price: $responseItem.price, rating: $responseItem.rating, reviews_count: $responseItem.reviews_count, sponsored: $responseItem.is_sponsored === true, url: $responseItem.url } : $responseItem }}',
 								},
 							},
 						],
@@ -98,7 +98,7 @@ export const searchFields: INodeProperties[] = [
 		type: 'boolean',
 		default: false,
 		description:
-			'Whether to return only the most useful fields per result (position, ASIN, title, price, rating, sponsored). Leave off to receive every field per result.',
+			'Whether to return only the most useful fields per result (position, ASIN, title, price, rating, review count, sponsored flag, URL). Leave off to receive every field per result.',
 		displayOptions: { show: showOnlyForSearch },
 	},
 	{
@@ -121,7 +121,7 @@ export const searchFields: INodeProperties[] = [
 					{ name: 'Price: High to Low', value: 'price_desc' },
 					{ name: 'Price: Low to High', value: 'price_asc' },
 				],
-				description: 'Result ordering — mirrors the Amazon sort dropdown',
+				description: 'Result ordering - mirrors the Amazon sort dropdown',
 				routing: {
 					send: {
 						type: 'query',

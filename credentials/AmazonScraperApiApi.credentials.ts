@@ -12,9 +12,9 @@ import type {
  * Single field: an API key issued at https://app.amazonscraperapi.com.
  * The key is sent as `X-API-Key` per https://amazonscraperapi.com/docs.
  *
- * The credential test hits GET /api/v1/amazon/product with a known-good ASIN
- * (the Amazon Basics AAA batteries, B07THLLDLG). A 200 confirms the key works
- * and has credit. Test endpoint deliberately uses a low-cost call — Amazon
+ * The credential test calls the account usage endpoint
+ * (GET /api/v1/usage: free, no scrape). A 200 confirms the key works
+ * without spending credits. A wrong key returns 401. Amazon
  * Scraper API only bills on 2xx, so a wrong key returns 401 free of charge.
  */
 export class AmazonScraperApiApi implements ICredentialType {
@@ -51,12 +51,8 @@ export class AmazonScraperApiApi implements ICredentialType {
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: 'https://api.amazonscraperapi.com',
-			url: '/api/v1/amazon/product',
+			url: '/api/v1/usage',
 			method: 'GET',
-			qs: {
-				query: 'B07THLLDLG',
-				domain: 'com',
-			},
 		},
 	};
 }

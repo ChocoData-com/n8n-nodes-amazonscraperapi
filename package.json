@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-amazonscraperapi",
-	"version": "0.1.2",
-	"description": "n8n community node for Amazon Scraper API — fetch Amazon product data, run keyword searches, and queue async batches.",
+	"version": "0.2.0",
+	"description": "n8n community node for Amazon Scraper API: fetch Amazon product data, all sellers' offers, Best Sellers charts and keyword searches by ZIP code, and queue async batches.",
 	"license": "MIT",
 	"homepage": "https://www.amazonscraperapi.com/",
 	"keywords": [
@@ -11,6 +11,8 @@
 		"scraper",
 		"asin",
 		"product",
+		"offers",
+		"best-sellers",
 		"amazonscraperapi"
 	],
 	"author": {
@@ -30,6 +32,7 @@
 		"build:watch": "tsc --watch",
 		"dev": "n8n-node dev",
 		"lint": "n8n-node lint",
+		"test": "npm run build && node --test test/",
 		"lint:fix": "n8n-node lint --fix",
 		"release": "n8n-node release",
 		"prepublishOnly": "n8n-node prerelease"

@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { DEFAULT_MARKETPLACE, marketplaceOptions } from './SharedOptions';
+import { DEFAULT_MARKETPLACE, marketplaceOptions, zipCodeOption } from './SharedOptions';
 
 /**
  * "Search Amazon" operation - wraps GET /api/v1/amazon/search.
@@ -157,6 +157,10 @@ export const searchFields: INodeProperties[] = [
 						property: 'pages',
 					},
 				},
+			},
+			{
+				...zipCodeOption,
+				description: zipCodeOption.description + ' Not available for search on amazon.fr.',
 			},
 		],
 	},

@@ -1,4 +1,4 @@
-import type { INodePropertyOptions } from 'n8n-workflow';
+import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 
 /**
  * Marketplaces accepted by Amazon Scraper API. The `value` is the actual
@@ -33,3 +33,24 @@ export const marketplaceOptions: INodePropertyOptions[] = [
 ];
 
 export const DEFAULT_MARKETPLACE = 'com';
+
+/**
+ * Delivery location (`zip_code`), shared by Product, Search and Offer.
+ * Supported marketplaces and formats: https://amazonscraperapi.com/docs/guides/delivery-location
+ */
+export const zipCodeOption: INodeProperties = {
+	displayName: 'Zip Code',
+	name: 'zip_code',
+	type: 'string',
+	default: '',
+	placeholder: '10001',
+	description:
+		'Delivery location: price, Buy Box, stock and delivery dates as a shopper at this postal code sees them. US ZIP (<code>10001</code>), UK postcode (<code>SW1A 1AA</code>), DE PLZ (<code>10115</code>); also fr, it, es, ca, com.mx, com.br, co.jp, se, pl, in, sg. No extra credits.',
+	routing: {
+		send: {
+			type: 'query',
+			property: 'zip_code',
+			value: '={{ $value || undefined }}',
+		},
+	},
+};

@@ -2,6 +2,10 @@ import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from '
 import {
 	batchFields,
 	batchOperations,
+	bestSellerFields,
+	bestSellerOperations,
+	offerFields,
+	offerOperations,
 	productFields,
 	productOperations,
 	searchFields,
@@ -17,10 +21,13 @@ import {
  * AmazonScraperApiApi credential's `X-API-Key` header), retries, and error
  * mapping.
  *
- * Three resources are exposed:
+ * Five resources are exposed:
  *
- *   - product  → GET /api/v1/amazon/product   (1 op: "Get")
- *   - search   → GET /api/v1/amazon/search    (1 op: "Search")
+ *   - product    → GET /api/v1/amazon/product   (1 op: "Get")
+ *   - search     → GET /api/v1/amazon/search    (1 op: "Search")
+ *   - offer      → GET /api/v1/amazon/offers    (1 op: "Get Many")
+ *   - bestSeller → GET /api/v1/amazon/bestsellers and /bestsellers/categories
+ *                  (2 ops: "Get Chart", "Get Categories")
  *   - batch    → POST/GET /api/v1/amazon/batch (2 ops: "Create", "Get Status")
  *
  * `usableAsTool = true` makes this node available as a tool inside an AI Agent
@@ -37,7 +44,7 @@ export class AmazonScraperApi implements INodeType {
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
-			'Fetch Amazon product data, run keyword searches, and queue bulk lookups via Amazon Scraper API',
+			'Fetch Amazon product data, sellers\' offers, Best Sellers charts and keyword searches, and queue bulk lookups via Amazon Scraper API',
 		defaults: {
 			name: 'Amazon Scraper API',
 		},
@@ -65,9 +72,19 @@ export class AmazonScraperApi implements INodeType {
 				noDataExpression: true,
 				options: [
 					{
+						name: 'Best Seller',
+						value: 'bestSeller',
+						description: 'Best Sellers and New Releases charts, and their category IDs',
+					},
+					{
 						name: 'Bulk Lookup',
 						value: 'batch',
 						description: 'Queue up to 1,000 ASINs as one async batch job',
+					},
+					{
+						name: 'Offer',
+						value: 'offer',
+						description: 'Every seller\'s offer for an ASIN, with the Buy Box winner',
 					},
 					{
 						name: 'Product',
@@ -86,6 +103,10 @@ export class AmazonScraperApi implements INodeType {
 			...productFields,
 			...searchOperations,
 			...searchFields,
+			...offerOperations,
+			...offerFields,
+			...bestSellerOperations,
+			...bestSellerFields,
 			...batchOperations,
 			...batchFields,
 		],

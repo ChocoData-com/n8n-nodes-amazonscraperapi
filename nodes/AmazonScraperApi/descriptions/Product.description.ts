@@ -1,5 +1,5 @@
 import type { INodeProperties } from 'n8n-workflow';
-import { DEFAULT_MARKETPLACE, marketplaceOptions } from './SharedOptions';
+import { DEFAULT_MARKETPLACE, marketplaceOptions, zipCodeOption } from './SharedOptions';
 
 /**
  * "Get Product" operation - wraps GET /api/v1/amazon/product.
@@ -147,6 +147,7 @@ export const productFields: INodeProperties[] = [
 					},
 				},
 			},
+			zipCodeOption,
 		],
 	},
 ];
